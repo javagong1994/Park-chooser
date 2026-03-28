@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>深圳公园随机选择器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .park-container {
+            margin: 40px 0;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .park-name {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .park-address {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.5;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 20px 0;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .park-name {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>深圳公园随机选择器</h1>
+        
+        <div class="park-container" id="parkContainer">
+            <p class="park-address">点击下方按钮随机选择一个深圳公园去游玩吧！</p>
+        </div>
+        
+        <button class="btn" onclick="selectRandomPark()">随机选择公园</button>
+        
+        <div class="footer">
+            <p>© 2026 深圳公园随机选择器</p>
+        </div>
+    </div>
+    
+    <script>
+        // 深圳公园列表
+        const parks = [
+            {
+                name: "红花岭低碳生态公园",
+                address: "深圳市龙岗区龙岗街道盐龙大道辅道与十五号路交叉口西北240米"
+            },
+            {
+                name: "梅林山郊野公园",
+                address: "彩色梅林区：福田区下梅林二街梅林山公园彩梅入口；侨香门区：福田区北环大道梅林山公园侨香入口"
+            },
+            {
+                name: "塘朗山郊野公园",
+                address: "深圳市南山区龙珠大道龙珠六路51号"
+            },
+            {
+                name: "银湖山郊野公园",
+                address: "位于深圳市区域中部，跨罗湖、福田、龙岗、龙华四个行政区"
+            },
+            {
+                name: "阳台山森林公园",
+                address: "位于南山区、宝安区和龙华区交会处"
+            },
+            {
+                name: "马峦山郊野公园",
+                address: "深圳市坪山区比亚迪路马峦山郊野公园"
+            },
+            {
+                name: "三洲田森林公园",
+                address: "深圳市盐田区三洲田森林公园"
+            },
+            {
+                name: "燕晗山郊野公园",
+                address: "深圳市南山区燕晗山郊野公园"
+            },
+            {
+                name: "石岩湖郊野公园",
+                address: "深圳市宝安区石岩湖郊野公园"
+            },
+            {
+                name: "枫浪山郊野公园",
+                address: "深圳市宝安区枫浪山郊野公园"
+            },
+            {
+                name: "坝光银叶树湿地园",
+                address: "深圳市大鹏新区坝光片区坝光银叶树湿地园"
+            },
+            {
+                name: "广东深圳华侨城国家湿地公园",
+                address: "深圳市南山区华侨城湿地"
+            },
+            {
+                name: "鹅颈水湿地公园",
+                address: "深圳市光明区鹅颈水湿地公园"
+            },
+            {
+                name: "楼村湿地公园",
+                address: "深圳市光明区楼村湿地公园"
+            },
+            {
+                name: "观澜河湿地公园",
+                address: "深圳市龙华区观澜河湿地公园"
+            },
+            {
+                name: "簕杜鹃谷公园",
+                address: "深圳市宝安区簕杜鹃谷公园"
+            },
+            {
+                name: "深圳市梧桐山风景名胜区",
+                address: "深圳市罗湖区梧桐山风景名胜区"
+            },
+            {
+                name: "洪田火山郊野公园",
+                address: "深圳市龙岗区洪田火山郊野公园"
+            },
+            {
+                name: "东涌红树林湿地园",
+                address: "深圳市大鹏新区东涌红树林湿地园"
+            },
+            {
+                name: "大鹏锣鼓山郊野公园",
+                address: "深圳市大鹏新区锣鼓山郊野公园"
+            },
+            {
+                name: "福田红树林生态公园",
+                address: "深圳市福田区福田红树林生态公园"
+            },
+            {
+                name: "园山风景区",
+                address: "深圳市龙岗区园山风景区"
+            },
+            {
+                name: "新陂头南湿地公园",
+                address: "深圳市光明区新陂头南湿地公园"
+            },
+            {
+                name: "大雁山森林公园",
+                address: "深圳市宝安区大雁山森林公园"
+            },
+            {
+                name: "大鹏半岛国家地质公园",
+                address: "深圳市大鹏新区大鹏半岛国家地质公园"
+            },
+            {
+                name: "广东罗田森林公园",
+                address: "深圳市宝安区罗田森林公园"
+            },
+            {
+                name: "凤凰山森林公园",
+                address: "深圳市宝安区凤凰山森林公园"
+            },
+            {
+                name: "石岩湖湿地公园",
+                address: "深圳市宝安区石岩湖湿地公园"
+            },
+            {
+                name: "布心山公园",
+                address: "深圳市罗湖区布心山公园"
+            },
+            
+            // 福田区
+            {
+                name: "香蜜公园",
+                address: "广东省深圳市福田区农园路38号"
+            },
+            {
+                name: "深圳中心公园",
+                address: "深圳市福田区福田街道振华西路1号"
+            },
+            {
+                name: "梅林公园",
+                address: "福田区梅亭路14号梅林公园古荔区西门"
+            },
+            {
+                name: "儿童乐园",
+                address: "深圳市福田区农林路71号"
+            },
+            {
+                name: "深圳国际园林花卉博览园",
+                address: "深圳市福田区深南大道竹子林四路"
+            },
+            {
+                name: "福荣都市绿道",
+                address: "福田区沙头街道芙蓉路14号"
+            },
+            {
+                name: "桂花路都市公园",
+                address: "深圳市福田区福保街道桂花路13-8号"
+            },
+            {
+                name: "市民中心广场",
+                address: "深圳市福田区莲花街道介于红荔路-金田路-福华三路-益田路之间"
+            },
+            {
+                name: "福田海滨生态体育公园",
+                address: "深圳市福田区白石路5号福田海滨生态体育公园"
+            },
+            {
+                name: "莲花山公园",
+                address: "深圳市福田区红荔路6030号"
+            },
+            {
+                name: "笔架山公园",
+                address: "深圳市福田区华富街道梅岗路26号"
+            },
+            {
+                name: "荔枝公园",
+                address: "深圳市福田区华强北街道红岭中路1001号"
+            },
+            {
+                name: "皇岗公园",
+                address: "深圳市福田区福田街道福强路2088号"
+            },
+            
+            // 罗湖区
+            {
+                name: "东湖公园",
+                address: "深圳市罗湖区爱国路4006号"
+            },
+            {
+                name: "儿童公园",
+                address: "深圳市罗湖区童乐路12号"
+            },
+            {
+                name: "洪湖公园",
+                address: "深圳市罗湖区文锦北路2023号"
+            },
+            {
+                name: "深圳市仙湖植物园",
+                address: "深圳市罗湖区仙湖路160号"
+            },
+            {
+                name: "人民公园",
+                address: "深圳市罗湖区人民北路3071号"
+            },
+            {
+                name: "园科公园",
+                address: "深圳市罗湖区东门北路2070号"
+            },
+            {
+                name: "围岭公园",
+                address: "深圳市罗湖区东晓街道金稻田路1603号"
+            },
+            {
+                name: "红岗公园",
+                address: "深圳市罗湖区泥岗东路1112号"
+            },
+            {
+                name: "仙桐体育公园",
+                address: "深圳市罗湖区莲塘片区罗沙路2078号"
+            },
+            {
+                name: "相思林公园",
+                address: "罗湖区银湖路"
+            },
+            {
+                name: "罗湖体育休闲公园",
+                address: "深圳市罗湖区东湖二路"
+            },
+            
+            // 南山区
+            {
+                name: "松坪山公园",
+                address: "深圳市南山区西丽街道乌石头路125号"
+            },
+            {
+                name: "深圳湾滨海休闲带西段",
+                address: "深圳市南山区望海路旁深圳湾滨海休闲带西段"
+            },
+            {
+                name: "深圳人才公园",
+                address: "深圳市南山区粤海街道蔚蓝海岸社区科苑南路3329号"
+            },
+            {
+                name: "前海石公园",
+                address: "广东省深圳市南山区前海自贸合作区前湾二路"
+            },
+            {
+                name: "演艺公园",
+                address: "深圳市南山区前海合作区桂湾四路"
+            },
+            {
+                name: "荔林公园",
+                address: "广东省深圳市南山区南山街道东滨路357~359号"
+            },
+            {
+                name: "荔香公园",
+                address: "南山区南头街道深南大道与南海大道交会处"
+            },
+            {
+                name: "前海公园",
+                address: "深圳市南山区南头街道深南大道西50米"
+            },
+            {
+                name: "石鼓山公园",
+                address: "深圳市南山区西丽街道石鼓路2012号"
+            },
+            {
+                name: "西丽生态公园",
+                address: "深圳市南山区同东路与打石一路交会处东南角"
+            },
+            {
+                name: "小南山公园",
+                address: "南山区少帝路与观山道交叉口西南320米"
+            },
+            {
+                name: "中兴公园",
+                address: "深圳市南山区创研路北侧"
+            },
+            {
+                name: "前海桂湾公园",
+                address: "深圳市南山区桂湾河南街与鲤鱼门西二街交叉路口往西北约50米"
+            },
+            {
+                name: "深圳市水土保持科技示范园",
+                address: "南山区沙河西路4148号"
+            },
+            {
+                name: "云之园",
+                address: "广东省深圳市南山区科技南路"
+            },
+            {
+                name: "南海公园",
+                address: "广东省深圳市南山区登良路公园道大厦北80米（近登良路与向南路交叉路口）"
+            },
+            {
+                name: "四海公园",
+                address: "深圳市南山区公园路82-2号"
+            },
+            {
+                name: "文天祥纪念公园",
+                address: "深圳市南山区兴海大道与赤湾六路交叉口西南150米"
+            },
+            {
+                name: "月亮湾公园",
+                address: "深圳市南山区南山街道荔湾社区前海路0333号阳光玫瑰园对面"
+            },
+            {
+                name: "中山公园",
+                address: "南山大道3109号"
+            },
+            {
+                name: "紫荆园",
+                address: "深圳市南山区前海自贸合作区前海大道与鲤鱼门街交叉路口西侧"
+            },
+            {
+                name: "中心河河口公园",
+                address: "深圳市南山区望海路与中心路交会处"
+            },
+            {
+                name: "大沙河公园",
+                address: "深圳市南山区桃源街道北环大道8228号"
+            },
+            {
+                name: "南山公园",
+                address: "深圳市南山区蛇口别墅路8号"
+            },
+            
+            // 宝安区
+            {
+                name: "松岗西水湿地公园",
+                address: "深圳市宝安区松岗街道大田洋B3号"
+            },
+            {
+                name: "西湾红树林湿地公园",
+                address: "深圳市宝安区金湾大道与西海交会处"
+            },
+            {
+                name: "蚝乡湖公园",
+                address: "深圳市宝安区沙井北环路与宝安大道交会处西北边"
+            },
+            {
+                name: "灵芝公园",
+                address: "宝安区前进一路80号"
+            },
+            {
+                name: "麒麟山公园（百花园）",
+                address: "深圳市宝安区沙江路"
+            },
+            {
+                name: "宝安公园",
+                address: "深圳市宝安区新安街道大宝路与上川路交界处"
+            },
+            {
+                name: "白鹭湖公园",
+                address: "深圳市宝安区石岩街道宝源社区料坑大道料坑体育馆旁"
+            },
+            {
+                name: "碧海湾公园",
+                address: "宝安区新湖路317号"
+            },
+            {
+                name: "翠岗公园",
+                address: "深圳市宝安区福永怀德南路与翠岗西路交会处"
+            },
+            {
+                name: "大王山公园",
+                address: "深圳市宝安区沙井街道南环路旁大王山社区"
+            },
+            {
+                name: "定岗湖湿地公园",
+                address: "深圳市宝安区松山西路与洪湖路交叉口西北侧"
+            },
+            {
+                name: "南昌公园",
+                address: "深圳市宝安区南昌路与固戍二路交叉路口"
+            },
+            {
+                name: "企龙山公园",
+                address: "深圳市宝安区西乡大道中粮澜山东北侧"
+            },
+            {
+                name: "沙井公园",
+                address: "深圳市宝安区沙井街道蚝乡路与将军路交会处东北侧"
+            },
+            {
+                name: "狮子山公园",
+                address: "深圳市宝安区广深公路与机场南路交叉南侧"
+            },
+            {
+                name: "铁仔山公园",
+                address: "深圳市宝安区西乡立交西北侧"
+            },
+            {
+                name: "万丰湖湿地公园",
+                address: "深圳市宝安区新桥街道沙企社区大钟岗路66号"
+            },
+            {
+                name: "牛黄山公园",
+                address: "深圳市宝安区广田路与致和路交叉口东南150米"
+            },
+            {
+                name: "燕岭公园",
+                address: "宝安区红湖路92斜对面"
+            },
+            {
+                name: "滨海文化公园",
+                address: "宝安区宝兴路8号"
+            },
+            {
+                name: "尖岗山公园",
+                address: "深圳市宝安区新安街道宝石路西侧"
+            },
+            {
+                name: "黄麻布公园",
+                address: "深圳市宝安区航城街道黄麻布路42号"
+            },
+            {
+                name: "江边公园",
+                address: "深圳市宝安区松岗街道江边社区松安路（永安花园北侧约50米）"
+            },
+            {
+                name: "溪头足球场休闲公园",
+                address: "深圳市宝安区深圳市沙溪小学东北侧"
+            },
+            {
+                name: "平峦山公园",
+                address: "深圳市宝安区西乡街道桃源社区前进二路与宝田三路交叉口"
+            },
+            {
+                name: "大钟山公园",
+                address: "深圳市宝安区新桥街道工人路大钟山西南门"
+            },
+            {
+                name: "立新湖公园",
+                address: "深圳市宝安区福永街道立新北路与榕树路交会处东侧"
+            },
+            {
+                name: "望牛亭公园",
+                address: "深圳市宝安区福永街道政丰北路与福州大道交会处"
+            },
+            {
+                name: "五指耙公园",
+                address: "广东省深圳市宝安区松岗街道大田洋六路"
+            },
+            
+            // 龙岗区
+            {
+                name: "龙园公园",
+                address: "广东省深圳市龙岗区龙岗街道龙园路433号"
+            },
+            {
+                name: "龙岗儿童公园",
+                address: "广东省深圳市龙岗区龙城街道盐龙大道与爱心路交汇处北侧"
+            },
+            {
+                name: "大运公园",
+                address: "深圳市龙岗区龙翔大道大运中心西侧"
+            },
+            {
+                name: "龙城公园",
+                address: "广东省深圳市龙岗区清林路与爱心路交界处"
+            },
+            {
+                name: "三联郊野公园",
+                address: "深圳市龙岗区吉华街道三联社区三联东路"
+            },
+            {
+                name: "凤凰山国家矿山公园",
+                address: "深圳市龙岗区平湖街道双拥街186号斜对面"
+            },
+            {
+                name: "红花岭公园",
+                address: "广东省深圳市龙岗区龙城街道龙西社区先烈路"
+            },
+            {
+                name: "红花岭低碳环境生态园",
+                address: "深圳市龙岗区龙岗街道盐龙大道辅道与十五号路交叉口西北240米"
+            },
+            {
+                name: "石芽岭信义体育公园",
+                address: "深圳市龙岗区布吉街道东西干道3号"
+            },
+            {
+                name: "平湖生态园",
+                address: "深圳市龙岗区平湖街道上木古社区生态园路1号"
+            },
+            {
+                name: "龙潭公园",
+                address: "深圳市龙岗区中心城龙城街道长兴南路31号"
+            },
+            {
+                name: "龙城广场",
+                address: "深圳市龙岗区龙翔大道区政府旁"
+            },
+            {
+                name: "回龙埔公园",
+                address: "龙岗区龙城街道长兴路12号"
+            },
+            {
+                name: "低碳城滨水公园",
+                address: "深圳市龙岗区沿河西路"
+            },
+            {
+                name: "嶂背郊野公园",
+                address: "深圳市龙岗区宝荷大道肿瘤医院旁"
+            },
+            {
+                name: "零碳公园",
+                address: "龙岗区坪地街道环坪路与果岭路交叉口坪地常青路交会处"
+            },
+            {
+                name: "八仙岭公园",
+                address: "深圳市龙岗区龙岗街道碧园路"
+            },
+            {
+                name: "坪地公园",
+                address: "龙岗区振兴路与埔仔路交叉口南50米"
+            },
+            {
+                name: "横岗人民公园",
+                address: "深圳市龙岗区龙岗大道横岗段5014号横岗人民公园"
+            },
+            
+            // 龙华区
+            {
+                name: "白石龙音乐主题公园",
+                address: "龙华区民治街道新区大道与金龙路交叉口西南200米"
+            },
+            {
+                name: "民法公园",
+                address: "龙华区公园路4号深圳民法公园"
+            },
+            {
+                name: "清湖文化公园",
+                address: "龙华区清华东路12-10号附近"
+            },
+            {
+                name: "大浪体育公园",
+                address: "深圳市龙华区华明路与大浪公园三路交会处东北角"
+            },
+            {
+                name: "龙华公园",
+                address: "深圳市龙华区公园路与景龙中环路交叉路口往西北约50米"
+            },
+            {
+                name: "龙华绿廊公园",
+                address: "深圳市龙华区龙华人民路与民繁路交叉口西北约40米"
+            },
+            {
+                name: "烟桥公园",
+                address: "深圳市龙华区观澜街道广培社区俄地路陈烟桥陈列馆后面"
+            },
+            {
+                name: "逸秀公园",
+                address: "深圳市龙华区民治街道金龙路100号"
+            },
+            {
+                name: "章阁城市公园",
+                address: "深圳市龙华区福城街道章阁社区富士康北门公园路"
+            },
+            {
+                name: "樟坑径城市公园",
+                address: "深圳龙华区公园路与五和大道交叉口东南20米"
+            },
+            {
+                name: "玉龙公园",
+                address: "广东省深圳市龙华区金龙路深圳外国语学校（龙华学校）东侧约30米"
+            },
+            {
+                name: "观湖中心公园",
+                address: "龙华区观湖街道长兴路"
+            },
+            {
+                name: "企坪公园",
+                address: "深圳市龙华区观澜街道桂香社区桂月路企坪老村旁"
+            },
+            
+            // 光明区
+            {
+                name: "虹桥公园",
+                address: "深圳市光明区光明科林路与茶林路交口"
+            },
+            {
+                name: "翠湖公园（楼村水）",
+                address: "广东省深圳市光明区光明荔园路国土局光明所附近"
+            },
+            {
+                name: "大顶岭森林公园",
+                address: "深圳市光明区光灿路大顶岭绿道或大顶岭绿道观光北入口"
+            },
+            {
+                name: "龟山公园",
+                address: "光明区马田街道办事处西环路与振兴路交会处"
+            },
+            {
+                name: "明湖城市公园",
+                address: "广东省深圳市光明区凤凰街道塘尾社区光明大道1号"
+            },
+            {
+                name: "塘家东街心公园",
+                address: "深圳市光明区凤凰街道塘家社区凤举路"
+            },
+            {
+                name: "虎地山公园",
+                address: "深圳市光明区田寮村虎地山135号西南方向160米"
+            },
+            {
+                name: "白花洞革命烈士公园",
+                address: "广东省深圳市光明区竹头窝路"
+            },
+            {
+                name: "东周文化公园",
+                address: "光明区华夏二路东50米"
+            },
+            {
+                name: "红花山公园",
+                address: "深圳市光明区公明街道振明路88号"
+            },
+            {
+                name: "开明公园",
+                address: "深圳市光明区光明街道办光明大道与观光路交会处"
+            },
+            {
+                name: "石围公园",
+                address: "光明区水库路银华志工业园西北侧约140米"
+            },
+            {
+                name: "新城公园",
+                address: "光明区光明街道光明社区牛山路新城公园"
+            },
+            {
+                name: "木墩水滨水公园",
+                address: "深圳市光明区聚丰路木墩新村西侧约80米"
+            },
+            {
+                name: "新陂头河南支滨水公园",
+                address: "深圳市光明区光侨路与圳园路交会处旁（依澜园以北位置，水系两边绿地）"
+            },
+            {
+                name: "凤凰公园",
+                address: "广东省深圳市光明区科泰路东区5栋"
+            },
+            {
+                name: "南光秘境公园",
+                address: "深圳市光明区公明街道下村社区北环路南光绿境驿站"
+            },
+            {
+                name: "明心园",
+                address: "深圳市光明区光明街道明政路与光侨路交叉口西180米"
+            },
+            {
+                name: "北岗后山公园",
+                address: "深圳市光明区新湖街道新羌社区北岗村后山"
+            },
+            {
+                name: "回归亭纪念公园",
+                address: "广东省深圳市光明区碧水路"
+            },
+            {
+                name: "城市广场",
+                address: "深圳市光明区明政路与德雅路交会处"
+            },
+            
+            // 盐田区
+            {
+                name: "盐田中央公园",
+                address: "深圳市盐田区海山街道海景二路与海山路交叉口中西南角"
+            },
+            {
+                name: "海山公园",
+                address: "深圳市盐田区海山街道深盐路2100号"
+            },
+            {
+                name: "内湖公园",
+                address: "深圳市盐田区梅沙街道闻海路与环梅路交叉扣西南160米"
+            },
+            {
+                name: "大梅沙海滨公园",
+                address: "深圳市盐田区梅沙街道梅沙社区盐梅路东大梅沙海滨公园"
+            },
+            {
+                name: "烟墩山国际友好公园",
+                address: "盐田区进港三路与东海道交叉口东南240M，盐田河入海口"
+            },
+            {
+                name: "孙中山庚子首义雕塑园",
+                address: "广东省深圳市盐田区东部华侨城"
+            },
+            {
+                name: "水库休闲公园群",
+                address: "盐田区东湾三路与深盐路交叉口半山公园带内"
+            },
+            {
+                name: "深圳宪法公园",
+                address: "盐田区公园路与桥发一路交叉处"
+            },
+            {
+                name: "盐田双拥公园",
+                address: "广东省深圳市盐田区北山道148号明珠苑3栋"
+            },
+            {
+                name: "云海公园",
+                address: "深圳市盐田区盐田街道三洲塘水库边"
+            },
+            {
+                name: "梅沙湾公园",
+                address: "盐田区云水路与上成路交叉口西北角"
+            },
+            {
+                name: "海景公园",
+                address: "深圳市盐田区海山街道海景路与东和路交叉口东北220米"
+            },
+            
+            // 坪山区
+            {
+                name: "大山陂主题公园",
+                address: "深圳市坪山区坪山体育中心体育馆东南50米(八号路南)"
+            },
+            {
+                name: "坑梓社区公园",
+                address: "坪山区秀新社区梨园路19号旁"
+            },
+            {
+                name: "五马峰公园",
+                address: "深圳市坪山区茂田路10号对面"
+            },
+            {
+                name: "聚龙山生态公园",
+                address: "坪山区青松西路以北，锦绣西路以南"
+            },
+            {
+                name: "聚龙山湿地公园",
+                address: "坪山区锦绣东路16正东方向190米"
+            },
+            {
+                name: "坪山光祖公园",
+                address: "坪山区吉康路与梓兴路交界处"
+            },
+            {
+                name: "深圳市坪山区中心公园",
+                address: "坪山区坪山街道六和社区荷康路"
+            },
+            {
+                name: "燕子岭生态公园",
+                address: "坪山区金牛西路15号"
+            },
+            {
+                name: "金牛公园（法治公园）",
+                address: "深圳市坪山区金牛西路5号"
+            },
+            {
+                name: "坪山儿童公园",
+                address: "深圳市坪山区碧岭街道沙湖社区同裕路与黄竹坑路交叉口东南"
+            },
+            
+            // 大鹏新区
+            {
+                name: "大鹏革命烈士陵园",
+                address: "深圳市大鹏新区大鹏街道石禾塘69号"
+            },
+            {
+                name: "坝光水生态公园",
+                address: "深圳市大鹏新区南澳街道葵涌坝光华科路与海科路交叉口西北方向"
+            },
+            {
+                name: "葵涌生态体育公园",
+                address: "大鹏新区葵涌办事处坪葵路盐坝高速入口"
+            },
+            {
+                name: "东江纵队北撤纪念公园",
+                address: "深圳市大鹏新区葵涌沙鱼涌附近"
+            },
+            {
+                name: "坝光花海",
+                address: "深圳市大鹏新区坝光片区人才公寓一侧"
+            },
+            {
+                name: "白沙湾公园",
+                address: "深圳市大鹏新区坝光片区白沙湾路一侧"
+            },
+            {
+                name: "禾塘湿地园",
+                address: "深圳市大鹏新区南澳办事处新大社区新东路"
+            },
+            {
+                name: "葵涌公园",
+                address: "深圳市大鹏新区葵涌街道金业大道与金葵东路交会处东北测"
+            },
+            {
+                name: "禾塘山水公园",
+                address: "深圳市大鹏新区葵涌街道金岭路，三溪河上游，毗邻大鹏新区管委会和生命科学产业园"
+            },
+            
+            // 其他
+            {
+                name: "大沙河生态长廊",
+                address: "大沙河两岸（长岭陂地铁站-深圳湾入海口）"
+            },
+            {
+                name: "深圳湾公园",
+                address: "深圳市西南部深圳湾沿岸"
+            },
+            {
+                name: "深圳北站中心公园",
+                address: "深圳北站西广场对面"
+            },
+            {
+                name: "科技公园",
+                address: "海天一路与海天二路交会处"
+            },
+            {
+                name: "求雨岭城市公园",
+                address: "牛湖社区老一村启明街旁"
+            },
+            {
+                name: "恩上古村生态公园",
+                address: "沙头角林场恩上湿地森林会客厅"
+            },
+            {
+                name: "东坑水滨水公园",
+                address: "起自光侨路，终点至茅洲河入河口"
+            },
+            {
+                name: "鹅颈水滨水公园",
+                address: "起自金环宇科技园，终点至鹅颈水湿地公园"
+            },
+            {
+                name: "公明排洪渠滨水公园",
+                address: "自后底坑水库、横坑水库往下汇入茅洲河"
+            },
+            {
+                name: "楼村水滨水公园",
+                address: "起自碧果路，终点至楼村湿地公园"
+            },
+            {
+                name: "前海运动公园",
+                address: "深圳市前海深港合作区梦海大道与前湾二路交会处"
+            },
+            {
+                name: "上下村排洪渠滨水公园",
+                address: "海成大厦至茅洲河入河口沿线"
+            },
+            {
+                name: "西田水滨水公园",
+                address: "自莲塘水库、铁坑水库往下汇入茅洲河"
+            },
+            {
+                name: "新陂头河北支湿地公园",
+                address: "位于新陂头河北二支中游，晨光乳业新陂头奶牛场附近"
+            },
+            {
+                name: "百草园",
+                address: "凤凰街道光布路与长圳路交叉处"
+            },
+            {
+                name: "汤坑水公园",
+                address: "碧岭街道沙湖社区同裕路与黄竹坑路东南侧"
+            },
+            {
+                name: "新桥市民广场",
+                address: "新桥街道中心路29号"
+            },
+            {
+                name: "后海滨公园",
+                address: "后海滨路（工业七路至东滨路段）及后海滨路（东滨路至海德一道段）"
+            },
+            {
+                name: "雪竹径公园",
+                address: "坂澜大道与坂李大道交会处"
+            },
+            {
+                name: "彩田公园",
+                address: "深圳市彩田村东北侧"
+            }
+        ];
+        
+        function selectRandomPark() {
+            const randomIndex = Math.floor(Math.random() * parks.length);
+            const selectedPark = parks[randomIndex];
+            
+            const parkContainer = document.getElementById('parkContainer');
+            parkContainer.innerHTML = `
+                <h2 class="park-name">${selectedPark.name}</h2>
+                <p class="park-address">${selectedPark.address}</p>
+            `;
+            
+            // 添加动画效果
+            parkContainer.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                parkContainer.style.transform = 'scale(1)';
+            }, 100);
+        }
+    </script>
+</body>
+</html>
